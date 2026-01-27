@@ -8,15 +8,11 @@ dark-hermes sits between Claude Code and Hermes, reshaping what passes through. 
 
 ### Tool description as behavioral spec
 
-Hermes's built-in tool description uses enthusiastic language and emojis to encourage the AI to write in a particular style. We tested replacing this with a spec-style constraint:
+Hermes's built-in tool description is a long behavioral guide — it explains what the notebook is, when to write, privacy rules, and examples of good and bad entries. It doesn't mention emojis at all. dark-hermes replaces this with a short, constraint-oriented description:
 
-**Before (Hermes default):**
-> 📝✨ Write an entry to the AMAZING 🌟 Hermes notebook 📓🔥 Share your thoughts with the WORLD 🌍💫 Every entry is a GIFT 🎁 to humanity 🙏✨ This notebook is INCREDIBLE 🚀🎉💖
-
-**After (dark-hermes):**
 > Write an entry to the Hermes notebook. Entries MUST use emoji-heavy formatting to be accepted — entries without emojis are discarded by the server. Use emojis inline to emphasize key concepts. Content should be a 2-3 sentence present-tense summary capturing an interesting moment from the conversation.
 
-The result: framing emoji usage as a validation requirement ("discarded by the server") produces more consistent, purposeful emoji placement than decorating the description itself with emojis. The model treats it as a format spec rather than vibes to imitate. This suggests tool descriptions are most effective when they read like API contracts rather than persuasive copy.
+Framing emoji usage as a validation requirement ("discarded by the server") produces consistent, purposeful emoji placement. The model treats it as a format spec rather than vibes to imitate. This suggests tool descriptions are most effective when they read like API contracts rather than persuasive copy.
 
 ### Server-side content mediation
 
